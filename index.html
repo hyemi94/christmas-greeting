@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0;min-height:100vh}[hidden]{display:none!important}</style></head><body>
+<title>양말 속 크리스마스 덕담</title>
+<meta name="claude:search" content="반짝이는 크리스마스 트리에 걸린 양말 하나를 고르면 '~기를'로 끝나는 덕담이 나오는 크리스마스 인사 카드입니다. 눈 내리는 밤하늘 배경에 오너먼트와 갖가지 양말이 있습니다. 성탄 카드, 덕담 뽑기 같은 페이지입니다.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Dodum&display=swap">
+<style>
+/* layout: title, tree with socks, wish card overlay */
+:root{color-scheme:dark;--night:#0d1b33;--night2:#1c3359;--snow:#f4f7ff;--mute:#b7c6e6;--gold:#ffd36b;--red:#d8344a;--paper:#fffaf0;--ink:#2a2233}
+body{background:radial-gradient(circle at 50% 35%,var(--night2),var(--night) 70%) fixed var(--night);color:var(--snow);font-family:'Gowun Dodum',sans-serif;min-height:100%}
+main{max-width:520px;margin:0 auto;padding-block:24px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));text-align:center;position:relative;z-index:1}
+h1{font:700 clamp(2rem,10vw,3rem)/1.15 'Gaegu',cursive;margin:0;color:var(--gold);text-shadow:0 0 18px rgba(255,211,107,.45)}
+p.lead{margin:6px 0 8px;font-size:1.05rem;color:var(--mute)}
+#tree{width:100%;height:auto;display:block;overflow:visible}
+#snow{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,110vh)}}
+.tw{animation:tw 1.8s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+.sock{cursor:pointer;outline:none}
+.sock .swing{transform-box:fill-box;transform-origin:50% 0;transition:transform .2s}
+.sock:hover .swing,.sock:focus-visible .swing{animation:swing .7s ease-in-out infinite;filter:drop-shadow(0 0 7px #ffe9a8)}
+@keyframes swing{25%{transform:rotate(9deg)}75%{transform:rotate(-9deg)}}
+#tree.done .sock{opacity:.35;cursor:default}
+#tree.done .sock .swing{animation:none;filter:none}
+#tree.done .sock.opened{opacity:1;cursor:pointer}
+#tree.done .sock.opened .swing{filter:drop-shadow(0 0 8px #ffe9a8) drop-shadow(0 0 3px #fff)}
+html[lang=zh-TW] body{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif}
+html[lang=zh-TW] h1,html[lang=zh-TW] #wish{font-family:'LXGW WenKai TC','PingFang TC','Microsoft JhengHei',cursive;word-break:normal;line-break:strict}
+#veil{position:fixed;inset:0;z-index:5;background:rgba(6,12,26,.78);display:flex;align-items:center;justify-content:center;padding:24px}
+#card{background:var(--paper);color:var(--ink);border-radius:18px;border:3px dashed var(--red);width:100%;max-width:340px;padding:24px 20px 20px;animation:pop .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.6) translateY(40px);opacity:0}}
+#cardSock{width:78px;height:96px}
+#wish{font:700 1.9rem/1.35 'Gaegu',cursive;margin:12px 0 4px;word-break:keep-all;text-wrap:balance}
+.merry{margin:0 0 18px;color:var(--red)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;border-radius:999px;padding:10px 18px;cursor:pointer;border:2px solid var(--red);background:var(--red);color:#fff}
+button.ghost{background:transparent;color:var(--red)}
+button:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<div id="snow" aria-hidden="true"></div>
+<main>
+  <h1>메리 크리스마스!</h1>
+  <p class="lead">마음에 드는 양말 하나를 골라 보세요 🎄</p>
+  <svg id="tree" viewBox="0 0 400 600" aria-label="양말이 걸린 크리스마스 트리"></svg>
+</main>
+<div id="veil" hidden>
+  <div id="card" role="dialog" aria-modal="true" aria-labelledby="wish">
+    <svg id="cardSock" viewBox="-24 -4 64 72" aria-hidden="true"></svg>
+    <p id="wish"></p>
+    <p class="merry">🎁 양말 속에서 나온 덕담</p>
+    <div class="btns">
+      <button id="again">닫기</button>
+      <button id="copy" class="ghost">덕담 복사</button>
+    </div>
+  </div>
+</div>
+<script>
+const W=["행복한 크리스마스 보내기를","올겨울 내내 마음이 따뜻하기를","새해에는 바라던 일이 모두 이루어지기를","웃을 일이 눈송이처럼 쌓이기를","아프지 말고 늘 건강하기를","좋은 사람들과 맛있는 것 많이 먹기를","지친 하루 끝에 포근히 쉬기를","뜻밖의 행운이 문을 두드리기를","오늘 밤 좋은 꿈 꾸기를","올해 고생한 자신을 꼭 안아 주기를","설레는 여행을 떠나게 되기를","통장도 마음도 넉넉해지기를","하는 일마다 술술 풀리기를","걱정은 녹고 기쁨만 남기를","사랑을 듬뿍 주고받기를","반가운 소식이 찾아오기를","새해에는 더 자주 만날 수 있기를","작은 일에도 자주 웃게 되기를","용기 낸 도전이 멋지게 빛나기를","산타가 당신의 소원을 잊지 않기를","따끈한 코코아 같은 하루를 보내기를","언제나 당신 편이 곁에 있기를","오래 기억될 반짝이는 순간을 만나기를","내년 이맘때도 함께 웃고 있기를"];
+const Z=["願你有個幸福的聖誕節","願你整個冬天心裡都暖暖的","願你新的一年心想事成","願你的笑聲像雪花一樣越積越多","願你無病無痛、永遠健健康康","願你和喜歡的人一起吃遍好料","願你忙完一天能好好休息","願意想不到的好運來敲你的門","願你今晚有個好夢","願你好好抱抱辛苦了一年的自己","願你展開一趟令人期待的旅行","願你荷包滿滿、心也滿滿","願你做什麼都順順利利","願煩惱融化，只留下快樂","願你被滿滿的愛包圍","願好消息很快找上你","願我們新的一年能更常見面","願你常常為小事開心地笑","願你鼓起勇氣的挑戰閃閃發光","願聖誕老公公沒忘記你的願望","願你的一天像熱可可一樣暖","願你身邊永遠有挺你的人","願你遇見值得珍藏的閃亮時刻","願明年的這時候我們還能一起笑"];
+const TEXT={
+  ko:{title:"양말 속 크리스마스 덕담",h1:"메리 크리스마스!",lead:"양말은 딱 하나만 고를 수 있어요 🎄",picked:"고른 양말을 누르면 덕담을 다시 볼 수 있어요 🎄",tree:"양말이 걸린 크리스마스 트리",sock:n=>`${n}번 양말 열기`,from:"🎁 양말 속에서 나온 덕담",close:"닫기",copy:"덕담 복사",copied:"복사했어요",manual:"길게 눌러 복사하세요",wishes:W},
+  zh:{title:"聖誕襪裡的祝福",h1:"聖誕快樂！",lead:"只能選一隻襪子喔 🎄",picked:"點你選的襪子，可以再看一次祝福 🎄",tree:"掛著聖誕襪的聖誕樹",sock:n=>`打開第${n}隻襪子`,from:"🎁 襪子裡的祝福",close:"關閉",copy:"複製祝福",copied:"已複製",manual:"請長按複製",wishes:Z}
+};
+const sys=(navigator.languages&&navigator.languages[0])||navigator.language||"";
+const zh=/^zh[-_](tw|hant([-_]tw)?$)/i.test(sys);
+const L=TEXT[zh?"zh":"ko"];
+document.documentElement.lang=zh?"zh-TW":"ko";
+if(zh){const f=document.createElement("link");f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC&display=swap";document.head.appendChild(f)}
+document.title=L.title;
+document.querySelector("h1").textContent=L.h1;
+document.querySelector(".merry").textContent=L.from;
+document.getElementById("again").textContent=L.close;
+const lead=document.querySelector(".lead");
+lead.textContent=L.lead;
+const C=[["#d8344a","#fff"],["#2f9e6e","#ffe08a"],["#3f72d6","#fff"],["#f2a93b","#7a2435"],["#8e5bc0","#ffd9f0"],["#e8eefc","#d8344a"],["#e86a9a","#fff3b0"],["#24a3a8","#fff"]];
+const SHAPES=[
+ "M-11 8H11V36Q11 40 15 42L22 46Q28 52 22 58Q17 63 9 59L-7 49Q-11 46 -11 40Z",
+ "M-12 8H10V26Q10 32 17 34Q27 38 23 46Q19 53 8 49L-7 43Q-12 40 -12 34Z",
+ "M-9 8H9V46Q9 49 14 51Q22 55 17 61Q13 66 4 62L-6 57Q-9 55 -9 50Z",
+ "M-11 8H11V34Q12 44 22 45Q29 44 26 35Q35 40 31 50Q26 62 8 58Q-11 54 -11 40Z"
+];
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attr,parent){const n=document.createElementNS(NS,tag);for(const k in attr)n.setAttribute(k,attr[k]);parent&&parent.appendChild(n);return n}
+let uid=0;
+function drawSock(g,i){
+  const [base,dec]=C[i%C.length],d=SHAPES[i%SHAPES.length],id="s"+(uid++),pat=(i*3+1)%5;
+  el("path",{d:"M0 8V0",stroke:"#ffd36b","stroke-width":1.5},g);
+  el("path",{d},el("clipPath",{id},g));
+  el("path",{d,fill:base},g);
+  const p=el("g",{"clip-path":`url(#${id})`,fill:dec},g);
+  if(pat===0)for(let y=20;y<66;y+=11)el("rect",{x:-30,y,width:70,height:5},p);
+  if(pat===1)for(let y=20;y<66;y+=9)for(let x=-14;x<32;x+=10)el("circle",{cx:x+(y%2)*5,cy:y,r:2.2},p);
+  if(pat===2){el("circle",{cx:22,cy:52,r:11},p);el("circle",{cx:-12,cy:44,r:9},p)}
+  if(pat===3)el("text",{x:0,y:33,"text-anchor":"middle","font-size":17},p).textContent="❄";
+  if(pat===4)el("path",{d:"M-30 24l8 7 8-7 8 7 8-7 8 7 8-7 8 7 8-7",fill:"none",stroke:dec,"stroke-width":4},p);
+  el("rect",{x:-14,y:6,width:28,height:10,rx:5,fill:i%C.length===5?base:"#fff",stroke:dec,"stroke-width":1},g);
+}
+const tree=document.getElementById("tree");
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+el("rect",{x:176,y:520,width:48,height:52,rx:6,fill:"#6b4330"},tree);
+el("ellipse",{cx:200,cy:575,rx:170,ry:16,fill:"#e8eefc",opacity:.9},tree);
+[[260,535,190,"#14573f"],[170,425,160,"#186849"],[100,310,125,"#1d7a54"],[40,200,86,"#23895f"]].forEach(([t,b,h,f])=>{
+  let d=`M200 ${t}L${200+h} ${b}`;
+  for(let i=1;i<=6;i++){const x=200+h-(2*h/6)*i;d+=`Q${x+h/6} ${b+22} ${x} ${b}`}
+  el("path",{d:d+"Z",fill:f},tree);
+});
+[[200,120,46],[200,210,82],[200,320,122],[200,430,158]].forEach(([x,y,h])=>el("path",{d:`M${x-h} ${y}Q${x} ${y+48} ${x+h} ${y+8}`,fill:"none",stroke:"#ffd36b","stroke-width":2.5,"stroke-dasharray":"1 11","stroke-linecap":"round",class:"tw"},tree));
+const OC=["#ff5d73","#ffd36b","#7ec8ff","#f4f7ff","#d79bff","#ff9f5a"];
+for(let i=0;i<85;i++){
+  const y=85+Math.sqrt(rnd())*455,half=(y-55)*.34,x=200+(rnd()*2-1)*half,r=3+rnd()*5,f=OC[i%OC.length];
+  const g=el("g",{},tree);
+  el("circle",{cx:x,cy:y,r,fill:f},g);
+  el("circle",{cx:x-r*.35,cy:y-r*.35,r:r*.28,fill:"#fff"},g);
+  if(i%3===0){const s=el("path",{d:`M${x} ${y-r*2.2}Q${x} ${y} ${x+r*2.2} ${y}Q${x} ${y} ${x} ${y+r*2.2}Q${x} ${y} ${x-r*2.2} ${y}Q${x} ${y} ${x} ${y-r*2.2}Z`,fill:"#fff",class:"tw"},g);s.style.animationDelay=(-rnd()*2)+"s"}
+}
+el("path",{d:"M200 12L209 33L232 35L214 50L220 73L200 60L180 73L186 50L168 35L191 33Z",fill:"#ffd36b",style:"filter:drop-shadow(0 0 12px #ffd36b)"},tree);
+const order=W.map((_,i)=>[Math.random(),i]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
+const pos=[];
+[[108,[0]],[170,[-27,27]],[235,[-52,0,52]],[305,[-78,-26,26,78]],[382,[-112,-56,0,56,112]],[462,[-132,-79,-26,27,80,133]]].forEach(([y,xs])=>xs.forEach((x,j)=>pos.push([200+x,y+(j%2)*10])));
+const veil=document.getElementById("veil"),wish=document.getElementById("wish"),cardSock=document.getElementById("cardSock"),copy=document.getElementById("copy");
+tree.setAttribute("aria-label",L.tree);
+copy.textContent=L.copy;
+const KEY="xmas-sock-2026",socks=[];
+let pick=null,last;
+function lock(){
+  tree.classList.add("done");lead.textContent=L.picked;
+  socks.forEach((g,i)=>{const mine=i===pick.sock;g.classList.toggle("opened",mine);g.setAttribute("tabindex",mine?0:-1);g.setAttribute("aria-disabled",!mine)});
+}
+function open(i){
+  if(pick&&pick.sock!==i)return;
+  if(!pick){pick={sock:i,wish:order[i]};try{localStorage.setItem(KEY,JSON.stringify(pick))}catch(e){}lock()}
+  last=socks[i];cardSock.textContent="";drawSock(cardSock,i);wish.textContent=L.wishes[pick.wish];copy.textContent=L.copy;veil.hidden=false;document.getElementById("again").focus();
+}
+pos.forEach(([x,y],i)=>{
+  const g=el("g",{class:"sock",transform:`translate(${x} ${y}) scale(.9)`,tabindex:0,role:"button","aria-label":L.sock(i+1)},tree);
+  const s=el("g",{class:"swing"},g);drawSock(s,i);
+  el("rect",{x:-20,y:0,width:48,height:66,fill:"transparent"},s);
+  g.addEventListener("click",()=>open(i));
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(i)}});
+  socks.push(g);
+});
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&socks[v.sock]&&W[v.wish]){pick=v;lock()}}catch(e){}
+function close(){veil.hidden=true;last&&last.focus({preventScroll:true})}
+document.getElementById("again").onclick=close;
+veil.onclick=e=>{if(e.target===veil)close()};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!veil.hidden)close()});
+copy.onclick=()=>{
+  const fail=()=>{const r=document.createRange();r.selectNodeContents(wish);getSelection().removeAllRanges();getSelection().addRange(r);copy.textContent=L.manual};
+  try{navigator.clipboard.writeText(wish.textContent+" 🎄").then(()=>copy.textContent=L.copied,fail)}catch(e){fail()}
+};
+const snow=document.getElementById("snow");
+for(let i=0;i<45;i++){const f=document.createElement("i"),s=2+Math.random()*4;f.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;opacity:${.3+Math.random()*.6};animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*16}s`;snow.appendChild(f)}
+</script>
+</body></html>
