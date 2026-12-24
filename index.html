@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0;min-height:100vh}[hidden]{display:none!important}</style></head><body>
-<title>양말 속 크리스마스 덕담</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Christmas Greetings</title><meta property="og:title" content="Christmas Greetings"><style>body{margin:0;min-height:100vh}[hidden]{display:none!important}</style></head><body>
 <meta name="claude:search" content="반짝이는 크리스마스 트리에 걸린 양말 하나를 고르면 '~기를'로 끝나는 덕담이 나오는 크리스마스 인사 카드입니다. 눈 내리는 밤하늘 배경에 오너먼트와 갖가지 양말이 있습니다. 성탄 카드, 덕담 뽑기 같은 페이지입니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Dodum&display=swap">
@@ -37,6 +36,7 @@ html[lang=zh-TW] h1,html[lang=zh-TW] #wish{font-family:'LXGW WenKai TC','PingFan
 button{font:inherit;border-radius:999px;padding:10px 18px;cursor:pointer;border:2px solid var(--red);background:var(--red);color:#fff}
 button.ghost{background:transparent;color:var(--red)}
 button:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
+#made{position:fixed;z-index:2;right:calc(8px + env(safe-area-inset-right,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px));font-size:10px;color:#fff;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <div id="snow" aria-hidden="true"></div>
@@ -45,6 +45,7 @@ button:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
   <p class="lead">마음에 드는 양말 하나를 골라 보세요 🎄</p>
   <svg id="tree" viewBox="0 0 400 600" aria-label="양말이 걸린 크리스마스 트리"></svg>
 </main>
+<div id="made">Made by 조혜미</div>
 <div id="veil" hidden>
   <div id="card" role="dialog" aria-modal="true" aria-labelledby="wish">
     <svg id="cardSock" viewBox="-24 -4 64 72" aria-hidden="true"></svg>
@@ -60,15 +61,14 @@ button:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
 const W=["행복한 크리스마스 보내기를","올겨울 내내 마음이 따뜻하기를","새해에는 바라던 일이 모두 이루어지기를","웃을 일이 눈송이처럼 쌓이기를","아프지 말고 늘 건강하기를","좋은 사람들과 맛있는 것 많이 먹기를","지친 하루 끝에 포근히 쉬기를","뜻밖의 행운이 문을 두드리기를","오늘 밤 좋은 꿈 꾸기를","올해 고생한 자신을 꼭 안아 주기를","설레는 여행을 떠나게 되기를","통장도 마음도 넉넉해지기를","하는 일마다 술술 풀리기를","걱정은 녹고 기쁨만 남기를","사랑을 듬뿍 주고받기를","반가운 소식이 찾아오기를","새해에는 더 자주 만날 수 있기를","작은 일에도 자주 웃게 되기를","용기 낸 도전이 멋지게 빛나기를","산타가 당신의 소원을 잊지 않기를","따끈한 코코아 같은 하루를 보내기를","언제나 당신 편이 곁에 있기를","오래 기억될 반짝이는 순간을 만나기를","내년 이맘때도 함께 웃고 있기를"];
 const Z=["願你有個幸福的聖誕節","願你整個冬天心裡都暖暖的","願你新的一年心想事成","願你的笑聲像雪花一樣越積越多","願你無病無痛、永遠健健康康","願你和喜歡的人一起吃遍好料","願你忙完一天能好好休息","願意想不到的好運來敲你的門","願你今晚有個好夢","願你好好抱抱辛苦了一年的自己","願你展開一趟令人期待的旅行","願你荷包滿滿、心也滿滿","願你做什麼都順順利利","願煩惱融化，只留下快樂","願你被滿滿的愛包圍","願好消息很快找上你","願我們新的一年能更常見面","願你常常為小事開心地笑","願你鼓起勇氣的挑戰閃閃發光","願聖誕老公公沒忘記你的願望","願你的一天像熱可可一樣暖","願你身邊永遠有挺你的人","願你遇見值得珍藏的閃亮時刻","願明年的這時候我們還能一起笑"];
 const TEXT={
-  ko:{title:"양말 속 크리스마스 덕담",h1:"메리 크리스마스!",lead:"양말은 딱 하나만 고를 수 있어요 🎄",picked:"고른 양말을 누르면 덕담을 다시 볼 수 있어요 🎄",tree:"양말이 걸린 크리스마스 트리",sock:n=>`${n}번 양말 열기`,from:"🎁 양말 속에서 나온 덕담",close:"닫기",copy:"덕담 복사",copied:"복사했어요",manual:"길게 눌러 복사하세요",wishes:W},
-  zh:{title:"聖誕襪裡的祝福",h1:"聖誕快樂！",lead:"只能選一隻襪子喔 🎄",picked:"點你選的襪子，可以再看一次祝福 🎄",tree:"掛著聖誕襪的聖誕樹",sock:n=>`打開第${n}隻襪子`,from:"🎁 襪子裡的祝福",close:"關閉",copy:"複製祝福",copied:"已複製",manual:"請長按複製",wishes:Z}
+  ko:{h1:"메리 크리스마스!",lead:"양말은 딱 하나만 고를 수 있어요 🎄",picked:"고른 양말을 누르면 덕담을 다시 볼 수 있어요 🎄",tree:"양말이 걸린 크리스마스 트리",sock:n=>`${n}번 양말 열기`,from:"🎁 양말 속에서 나온 덕담",close:"닫기",copy:"덕담 복사",copied:"복사했어요",manual:"길게 눌러 복사하세요",wishes:W},
+  zh:{h1:"聖誕快樂！",lead:"只能選一隻襪子喔 🎄",picked:"點你選的襪子，可以再看一次祝福 🎄",tree:"掛著聖誕襪的聖誕樹",sock:n=>`打開第${n}隻襪子`,from:"🎁 襪子裡的祝福",close:"關閉",copy:"複製祝福",copied:"已複製",manual:"請長按複製",wishes:Z}
 };
 const sys=(navigator.languages&&navigator.languages[0])||navigator.language||"";
 const zh=/^zh[-_](tw|hant([-_]tw)?$)/i.test(sys);
 const L=TEXT[zh?"zh":"ko"];
 document.documentElement.lang=zh?"zh-TW":"ko";
 if(zh){const f=document.createElement("link");f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC&display=swap";document.head.appendChild(f)}
-document.title=L.title;
 document.querySelector("h1").textContent=L.h1;
 document.querySelector(".merry").textContent=L.from;
 document.getElementById("again").textContent=L.close;
