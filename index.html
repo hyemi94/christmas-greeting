@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Christmas Greetings</title><meta property="og:title" content="Christmas Greetings"><style>body{margin:0;min-height:100vh}[hidden]{display:none!important}</style></head><body>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Christmas Greetings</title><meta property="og:title" content="Christmas Greetings"><meta property="og:type" content="website"><meta property="og:description" content="양말을 골라 크리스마스 덕담을 받아 보세요 · 選一隻襪子，收下聖誕祝福"><meta property="og:image" content="https://hyemi94.github.io/christmas-greeting/thumbnail.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><style>body{margin:0;min-height:100vh}[hidden]{display:none!important}</style></head><body>
 <meta name="claude:search" content="반짝이는 크리스마스 트리에 걸린 양말 하나를 고르면 '~기를'로 끝나는 덕담이 나오는 크리스마스 인사 카드입니다. 눈 내리는 밤하늘 배경에 오너먼트와 갖가지 양말이 있습니다. 성탄 카드, 덕담 뽑기 같은 페이지입니다.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Dodum&display=swap">
@@ -154,7 +154,7 @@ copy.onclick=()=>{
   const fail=()=>{const r=document.createRange();r.selectNodeContents(wish);getSelection().removeAllRanges();getSelection().addRange(r);copy.textContent=L.manual};
   try{navigator.clipboard.writeText(wish.textContent+" 🎄").then(()=>copy.textContent=L.copied,fail)}catch(e){fail()}
 };
-const URL_="https://hyemi94.github.io/christmas-greeting/",share=document.getElementById("share"),link=document.getElementById("link");
+const URL_=/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname)?location.origin+location.pathname:"https://hyemi94.github.io/christmas-greeting/",share=document.getElementById("share"),link=document.getElementById("link");
 share.textContent=L.share;
 function copyLink(){
   const fail=()=>{link.textContent=URL_;link.hidden=false};
